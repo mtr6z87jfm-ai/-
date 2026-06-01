@@ -3,52 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-
-<!-- PWA Meta -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ไทยช่วยไทย">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="ไทยช่วยไทย">
-<meta name="theme-color" content="#0f172a">
-<meta name="description" content="คำนวณสิทธิ์ไทยช่วยไทย — รู้ทันทีว่าต้องเติมเงินหรือไม่">
-
-<!-- Open Graph (สำหรับแชร์ลิงก์) -->
+<meta name="theme-color" content="#1565c0">
+<meta name="description" content="คำนวณสิทธิ์ไทยช่วยไทย 60/40 — รู้ทันทีว่าต้องเติมเงินหรือไม่">
 <meta property="og:title" content="ไทยช่วยไทย คำนวณสิทธิ์">
-<meta property="og:description" content="คำนวณสิทธิ์ไทยช่วยไทย — รู้ทันทีว่าต้องเติมเงินหรือไม่">
+<meta property="og:description" content="คำนวณสิทธิ์ไทยช่วยไทย 60/40">
 <meta property="og:type" content="website">
 
-<!-- Apple Touch Icon (inline SVG → base64) -->
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMGYxNzJhIi8+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0idXJsKCNnKSIvPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWUxYjRiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHRleHQgeD0iOTAiIHk9IjExNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI4OCIgZm9udC1mYW1pbHk9InNlcmlmIj7wn47pPC90ZXh0Pjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIi8+PC9jbGlwUGF0aD48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3Q0VFQiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFhNmViNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiBmaWxsPSJ1cmwoI3NreSkiLz48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI3NreSkiLz48cmVjdCB4PSItNjAiIHk9IjE5MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2OCIgZmlsbD0iI0E1MTkzMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSItNjAiIHk9IjI1MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzNCIgZmlsbD0iI0Y0RjVGMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSItNjAiIHk9IjI3NiIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2OCIgZmlsbD0iIzFhM2E3YSIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjE3NSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjU1KSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgyIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZmlsbD0iIzFhMmU2ZSIgc3Ryb2tlPSIjMWEyZTZlIiBzdHJva2Utd2lkdGg9IjEiPiYjeDBFNDQ7JiN4MEUxNzsmI3gwRTIyOyYjeDBFMEE7JiN4MEU0ODsmI3gwRTI3OyYjeDBFMjI7JiN4MEU0NDsmI3gwRTE3OyYjeDBFMjI7PC90ZXh0Pjx0ZXh0IHg9IjQ3MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjMmQ5ZTNhIj4mI3gwRTFFOyYjeDBFMjU7JiN4MEUzMTsmI3gwRTJBOzwvdGV4dD48cmVjdCB4PSIwIiB5PSIzNzAiIHdpZHRoPSI1MTIiIGhlaWdodD0iMTQyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuODIpIi8+PHRleHQgeD0iMjU2IiB5PSI0OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQ4IiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZmlsbD0iIzJkOWUzYSI+NjAvNDA8L3RleHQ+PC9nPjwvc3ZnPg==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIi8+PC9jbGlwUGF0aD48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3Q0VFQiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFhNmViNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiBmaWxsPSJ1cmwoI3NreSkiLz48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI3NreSkiLz48cmVjdCB4PSItNjAiIHk9IjE5MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2OCIgZmlsbD0iI0E1MTkzMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSItNjAiIHk9IjI1MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzNCIgZmlsbD0iI0Y0RjVGMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSItNjAiIHk9IjI3NiIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2OCIgZmlsbD0iIzFhM2E3YSIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjE3NSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjU1KSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgyIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZmlsbD0iIzFhMmU2ZSIgc3Ryb2tlPSIjMWEyZTZlIiBzdHJva2Utd2lkdGg9IjEiPiYjeDBFNDQ7JiN4MEUxNzsmI3gwRTIyOyYjeDBFMEE7JiN4MEU0ODsmI3gwRTI3OyYjeDBFMjI7JiN4MEU0NDsmI3gwRTE3OyYjeDBFMjI7PC90ZXh0Pjx0ZXh0IHg9IjQ3MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjMmQ5ZTNhIj4mI3gwRTFFOyYjeDBFMjU7JiN4MEUzMTsmI3gwRTJBOzwvdGV4dD48cmVjdCB4PSIwIiB5PSIzNzAiIHdpZHRoPSI1MTIiIGhlaWdodD0iMTQyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuODIpIi8+PHRleHQgeD0iMjU2IiB5PSI0OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQ4IiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZmlsbD0iIzJkOWUzYSI+NjAvNDA8L3RleHQ+PC9nPjwvc3ZnPg==">
 
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text y='.9em' font-size='85' font-family='serif'>🎫</text></svg>">
-
-<!-- Manifest inline via JS (ไม่ต้องมีไฟล์แยก) -->
 <script>
   const manifest = {
     name: "ไทยช่วยไทย คำนวณสิทธิ์",
     short_name: "ไทยช่วยไทย",
-    description: "คำนวณสิทธิ์ไทยช่วยไทย — รู้ทันทีว่าต้องเติมเงินหรือไม่",
+    description: "คำนวณสิทธิ์ไทยช่วยไทย 60/40",
     start_url: ".",
     display: "standalone",
-    background_color: "#0f172a",
-    theme_color: "#0f172a",
+    background_color: "#1565c0",
+    theme_color: "#1565c0",
     orientation: "portrait",
-    icons: [
-      {
-        src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#0f172a"/><rect width="512" height="512" rx="100" fill="url(#g)"/><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><text x="256" y="340" text-anchor="middle" font-size="280" font-family="serif">🎫</text></svg>`),
-        sizes: "512x512",
-        type: "image/svg+xml",
-        purpose: "any maskable"
-      }
-    ]
+    icons: [{
+      src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIi8+PC9jbGlwUGF0aD48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzg3Q0VFQiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFhNmViNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiBmaWxsPSJ1cmwoI3NreSkiLz48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI3NreSkiLz48cmVjdCB4PSItNjAiIHk9IjE5MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2OCIgZmlsbD0iI0E1MTkzMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSItNjAiIHk9IjI1MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzNCIgZmlsbD0iI0Y0RjVGMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSItNjAiIHk9IjI3NiIgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2OCIgZmlsbD0iIzFhM2E3YSIgdHJhbnNmb3JtPSJyb3RhdGUoLTgsMjU2LDI1NikiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjE3NSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjU1KSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjgyIiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZmlsbD0iIzFhMmU2ZSIgc3Ryb2tlPSIjMWEyZTZlIiBzdHJva2Utd2lkdGg9IjEiPiYjeDBFNDQ7JiN4MEUxNzsmI3gwRTIyOyYjeDBFMEE7JiN4MEU0ODsmI3gwRTI3OyYjeDBFMjI7JiN4MEU0NDsmI3gwRTE3OyYjeDBFMjI7PC90ZXh0Pjx0ZXh0IHg9IjQ3MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjMmQ5ZTNhIj4mI3gwRTFFOyYjeDBFMjU7JiN4MEUzMTsmI3gwRTJBOzwvdGV4dD48cmVjdCB4PSIwIiB5PSIzNzAiIHdpZHRoPSI1MTIiIGhlaWdodD0iMTQyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuODIpIi8+PHRleHQgeD0iMjU2IiB5PSI0OTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQ4IiBmb250LXdlaWdodD0iOTAwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZmlsbD0iIzJkOWUzYSI+NjAvNDA8L3RleHQ+PC9nPjwvc3ZnPg==",
+      sizes: "512x512", type: "image/svg+xml", purpose: "any maskable"
+    }]
   };
-  const blob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
-  const link = document.createElement('link');
-  link.rel = 'manifest';
-  link.href = URL.createObjectURL(blob);
-  document.currentScript.after(link);
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+  const ml = document.createElement('link');
+  ml.rel = 'manifest'; ml.href = URL.createObjectURL(blob);
+  document.currentScript.after(ml);
 </script>
 
 <title>ไทยช่วยไทย คำนวณสิทธิ์</title>
@@ -56,204 +43,230 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    min-height: 100vh;
     min-height: 100dvh;
-    background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    background: linear-gradient(160deg, #e3f2fd 0%, #bbdefb 40%, #90caf9 100%);
     font-family: 'Sarabun', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-bottom: 48px;
-    /* Safe area สำหรับ iPhone notch */
+    display: flex; flex-direction: column; align-items: center;
     padding-top: env(safe-area-inset-top);
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
     padding-bottom: calc(48px + env(safe-area-inset-bottom));
-    color: #fff;
+    color: #1a237e;
   }
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   input[type=number] { -moz-appearance: textfield; }
 
+  /* Header */
   .header {
     width: 100%; max-width: 420px;
-    padding: 48px 24px 20px;
-    text-align: center;
+    padding: 36px 24px 16px; text-align: center;
   }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3);
-    border-radius: 100px; padding: 6px 16px; margin-bottom: 16px;
+  .logo-wrap {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; margin-bottom: 6px;
   }
-  .badge span { color: #fca5a5; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-  h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-  .subtitle { color: #94a3b8; font-size: 13px; }
+  .logo-flag {
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 6px; width: 36px; height: 24px; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .logo-flag span { flex: 1; display: block; }
+  .flag-r { background: #A51931; }
+  .flag-w { background: #F4F5F0; }
+  .flag-b { background: #2D2A4A; }
+  h1 {
+    font-size: 28px; font-weight: 800; color: #1a237e;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.6);
+  }
+  .logo-plus {
+    font-size: 16px; font-weight: 800; color: #2d9e3a;
+    background: rgba(45,158,58,0.12); border-radius: 6px;
+    padding: 2px 8px;
+  }
+  .badge-6040 {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.7); border: 1.5px solid #1565c0;
+    border-radius: 100px; padding: 4px 14px; margin-top: 8px;
+  }
+  .badge-6040 span { color: #1565c0; font-size: 13px; font-weight: 700; }
+  .badge-6040 strong { color: #2d9e3a; font-size: 15px; }
+  .subtitle { color: #1565c0; font-size: 12px; margin-top: 6px; opacity: 0.8; }
 
   /* Install banner */
   .install-banner {
-    width: 100%; max-width: 420px; margin: 0 16px 12px;
-    background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.35);
-    border-radius: 16px; padding: 14px 16px;
-    display: flex; align-items: center; gap: 12px;
+    width: calc(100% - 32px); max-width: 420px; margin-bottom: 12px;
+    background: rgba(255,255,255,0.85); border: 1.5px solid #1565c0;
+    border-radius: 16px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
   }
   .install-banner.hidden { display: none; }
-  .install-icon { font-size: 28px; flex-shrink: 0; }
   .install-text { flex: 1; }
-  .install-text strong { font-size: 13px; font-weight: 700; color: #c7d2fe; display: block; }
-  .install-text span { font-size: 11px; color: #818cf8; }
+  .install-text strong { font-size: 13px; color: #1565c0; display: block; font-weight: 700; }
+  .install-text span { font-size: 11px; color: #1976d2; }
   .install-btn {
-    background: #6366f1; border: none; border-radius: 10px;
+    background: #1565c0; border: none; border-radius: 10px;
     color: #fff; font-family: 'Sarabun', sans-serif;
     font-size: 12px; font-weight: 700; padding: 8px 14px; cursor: pointer;
-    flex-shrink: 0; white-space: nowrap;
   }
-  .install-close {
-    background: none; border: none; color: #64748b;
-    font-size: 18px; cursor: pointer; padding: 0 4px; flex-shrink: 0;
-  }
+  .install-close { background: none; border: none; color: #90a4ae; font-size: 18px; cursor: pointer; }
 
+  /* Main */
   .main { width: 100%; max-width: 420px; padding: 0 16px; }
   .card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 24px; padding: 24px 20px; margin-bottom: 16px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,0.9);
+    border-radius: 24px; padding: 22px 18px; margin-bottom: 14px;
+    box-shadow: 0 4px 24px rgba(21,101,192,0.12);
   }
 
   .field {
-    background: rgba(255,255,255,0.06);
-    border: 1.5px solid rgba(255,255,255,0.12);
-    border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
-    transition: border-color 0.2s, background 0.2s;
+    background: rgba(255,255,255,0.6);
+    border: 1.5px solid rgba(21,101,192,0.2);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
   }
   .field.active {
-    background: rgba(220,38,38,0.08);
-    border-color: #ef4444;
+    background: rgba(227,242,253,0.9);
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
   }
-  .field-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .field-icon { font-size: 22px; }
-  .field-label { font-weight: 700; font-size: 14px; color: #f1f5f9; }
-  .field-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .field-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .field-icon { font-size: 20px; }
+  .field-label { font-weight: 700; font-size: 14px; color: #1a237e; }
+  .field-sub { font-size: 11px; color: #5c6bc0; margin-top: 2px; }
+  .field-quota { font-size: 11px; color: #c62828; font-weight: 600; margin-top: 3px; }
   .field-input-wrap { position: relative; }
   .field-input-wrap input {
     width: 100%; background: transparent; border: none; outline: none;
-    color: #fff; font-size: 28px; font-weight: 800;
-    font-family: 'Sarabun', sans-serif; caret-color: #ef4444;
+    color: #1a237e; font-size: 28px; font-weight: 800;
+    font-family: 'Sarabun', sans-serif; caret-color: #1565c0;
   }
   .field-unit {
     position: absolute; right: 0; bottom: 4px;
-    color: #64748b; font-size: 13px; pointer-events: none;
+    color: #90a4ae; font-size: 13px; pointer-events: none;
   }
 
   .divider {
-    display: flex; align-items: center; gap: 12px; margin: 4px 0 18px;
+    display: flex; align-items: center; gap: 10px; margin: 2px 0 14px;
   }
-  .divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
-  .divider-text { color: #64748b; font-size: 11px; font-weight: 700; }
+  .divider-line { flex: 1; height: 1px; background: rgba(21,101,192,0.15); }
+  .divider-text { color: #5c6bc0; font-size: 11px; font-weight: 700; }
 
   .btn-clear {
     width: 100%; background: transparent;
-    border: 1px solid rgba(255,255,255,0.15); border-radius: 12px;
-    color: #94a3b8; padding: 10px; font-size: 13px;
+    border: 1.5px solid rgba(21,101,192,0.25); border-radius: 12px;
+    color: #5c6bc0; padding: 10px; font-size: 13px;
     font-family: 'Sarabun', sans-serif; font-weight: 600; cursor: pointer;
-    margin-top: 4px;
+    margin-top: 2px; transition: background 0.2s;
   }
+  .btn-clear:active { background: rgba(21,101,192,0.08); }
 
   /* Results */
-  .result { display: none; border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; }
+  .result { display: none; border-radius: 20px; padding: 22px 18px; margin-bottom: 14px; }
   .result.show { display: block; animation: slideUp 0.3s ease; }
 
   .result-partial {
-    background: rgba(99,102,241,0.15); border: 1.5px solid rgba(99,102,241,0.4);
+    background: rgba(255,255,255,0.7); border: 1.5px solid rgba(21,101,192,0.3);
     text-align: center;
   }
   .result-enough {
-    background: rgba(34,197,94,0.12); border: 1.5px solid rgba(34,197,94,0.4);
-    animation: popIn 0.35s ease !important;
+    background: rgba(232,245,233,0.9); border: 1.5px solid #4caf50;
+    box-shadow: 0 4px 16px rgba(76,175,80,0.15);
   }
   .result-topup {
-    background: rgba(239,68,68,0.12); border: 1.5px solid rgba(239,68,68,0.4);
+    background: rgba(255,243,224,0.9); border: 1.5px solid #ff9800;
+    box-shadow: 0 4px 16px rgba(255,152,0,0.15);
   }
 
-  .result-icon { font-size: 48px; margin-bottom: 6px; }
+  .result-center { text-align: center; margin-bottom: 14px; }
+  .result-icon { font-size: 44px; margin-bottom: 4px; }
   .result-title { font-size: 20px; font-weight: 800; }
-  .result-sub { font-size: 13px; margin-top: 4px; }
-  .result-center { text-align: center; margin-bottom: 16px; }
+  .result-sub { font-size: 13px; margin-top: 3px; }
 
   .row {
-    background: rgba(0,0,0,0.2); border-radius: 12px;
-    padding: 12px 16px; display: flex;
-    justify-content: space-between; align-items: center; margin-bottom: 10px;
+    background: rgba(0,0,0,0.04); border-radius: 12px;
+    padding: 11px 14px; display: flex;
+    justify-content: space-between; align-items: center; margin-bottom: 8px;
   }
-  .row-label { color: #94a3b8; font-size: 13px; }
-  .row-value { font-weight: 700; font-size: 16px; }
+  .row-label { color: #546e7a; font-size: 13px; }
+  .row-value { font-weight: 700; font-size: 15px; color: #1a237e; }
 
   .highlight-row {
-    border-radius: 12px; padding: 14px 16px;
+    border-radius: 12px; padding: 13px 14px;
     display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
   }
-  .highlight-row.green {
-    background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3);
+  .highlight-row.green { background: rgba(76,175,80,0.15); border: 1px solid rgba(76,175,80,0.3); }
+  .highlight-row.orange { background: rgba(255,152,0,0.15); border: 1px solid rgba(255,152,0,0.4); animation: pulse 1.5s infinite; }
+  .highlight-row.blue { background: rgba(21,101,192,0.1); border: 1px solid rgba(21,101,192,0.25); }
+  .highlight-label { font-size: 13px; font-weight: 700; }
+  .highlight-value { font-weight: 800; font-size: 20px; }
+
+  .split-label {
+    font-size: 11px; font-weight: 700; color: #78909c;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin: 12px 0 6px; padding: 0 2px;
   }
-  .highlight-row.red {
-    background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4);
-    animation: pulse 1.5s infinite;
-  }
-  .highlight-label { font-size: 14px; font-weight: 700; }
-  .highlight-value { font-weight: 800; font-size: 22px; }
 
   .info-box {
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px; padding: 14px 16px; color: #64748b;
+    background: rgba(255,255,255,0.6); border: 1px solid rgba(21,101,192,0.15);
+    border-radius: 16px; padding: 14px 16px; color: #78909c;
     font-size: 12px; line-height: 1.9;
   }
-  .info-box strong { color: #94a3b8; }
+  .info-box strong { color: #5c6bc0; }
 
-  /* iOS install hint */
   .ios-hint {
-    background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
-    font-size: 12px; color: #818cf8; line-height: 1.8; display: none;
+    background: rgba(255,255,255,0.7); border: 1px solid rgba(21,101,192,0.2);
+    border-radius: 16px; padding: 12px 16px; margin-bottom: 14px;
+    font-size: 12px; color: #5c6bc0; line-height: 1.8; display: none;
   }
   .ios-hint.show { display: block; }
-  .ios-hint strong { color: #c7d2fe; display: block; margin-bottom: 4px; }
+  .ios-hint strong { color: #1565c0; display: block; margin-bottom: 2px; }
 
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
-  @keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-  @keyframes popIn { 0%{transform:scale(.92)} 60%{transform:scale(1.03)} 100%{transform:scale(1)} }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
+  @keyframes slideUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="badge">
-    <span>🇹🇭</span>
-    <span>ไทยช่วยไทย</span>
+  <div class="logo-wrap">
+    <div class="logo-flag">
+      <span class="flag-r"></span>
+      <span class="flag-w"></span>
+      <span class="flag-b"></span>
+      <span class="flag-w"></span>
+      <span class="flag-r"></span>
+    </div>
+    <h1>ไทยช่วยไทย</h1>
+    <span class="logo-plus">พลัส</span>
   </div>
-  <h1>คำนวณสิทธิ์</h1>
+  <div class="badge-6040">
+    <span>โครงการ</span>
+    <strong>60/40</strong>
+    <span>คำนวณสิทธิ์</span>
+  </div>
   <p class="subtitle">กรอกข้อมูลที่มี แล้วระบบจะคำนวณให้อัตโนมัติ</p>
 </div>
 
 <!-- Android install banner -->
 <div class="install-banner hidden" id="install-banner">
-  <span class="install-icon">📲</span>
+  <span style="font-size:26px">📲</span>
   <div class="install-text">
     <strong>เพิ่มลงหน้าจอหลัก</strong>
-    <span>เปิดใช้ได้เลยเหมือนแอปจริง</span>
+    <span>เปิดได้เลยเหมือนแอปจริง</span>
   </div>
   <button class="install-btn" id="install-btn">ติดตั้ง</button>
   <button class="install-close" id="install-close">✕</button>
 </div>
 
 <div class="main">
-  <!-- iOS hint -->
   <div class="ios-hint" id="ios-hint">
     <strong>📲 เพิ่มลงหน้าจอ iPhone / iPad</strong>
-    แตะ 🔗 Share → "Add to Home Screen" → "Add"<br>
-    แล้วเปิดได้เลยเหมือนแอปจริง ไม่ต้องเปิดบราวเซอร์
+    แตะ 🔗 Share → "Add to Home Screen" → "Add"
   </div>
 
   <div class="card">
-
     <!-- สิทธิ์ต่อวัน -->
     <div class="field" id="field-daily">
       <div class="field-header">
@@ -261,6 +274,7 @@
         <div>
           <div class="field-label">สิทธิ์ที่ใช้ได้ต่อวัน</div>
           <div class="field-sub">จำนวนสิทธิ์วันนี้ที่ยังไม่ได้ใช้</div>
+          <div class="field-quota">🏛️ รัฐช่วยไม่เกิน 200 บาท/วัน</div>
         </div>
       </div>
       <div class="field-input-wrap">
@@ -308,19 +322,19 @@
     <button class="btn-clear" onclick="clearAll()">🗑 ล้างข้อมูล</button>
   </div>
 
-  <!-- Result: partial -->
+  <!-- Result: partial (มีราคาแต่ยังไม่มีสิทธิ์) -->
   <div class="result result-partial" id="res-partial">
-    <div style="font-size:36px;margin-bottom:8px">🛍️</div>
-    <div style="color:#c7d2fe;font-size:15px;font-weight:700" id="partial-price-text"></div>
-    <div style="color:#818cf8;font-size:13px;margin-top:6px">กรอกสิทธิ์ต่อวัน หรือ ยอดคงเหลือ เพื่อดูผลลัพธ์</div>
+    <div style="font-size:34px;margin-bottom:6px">🛍️</div>
+    <div style="color:#1565c0;font-size:15px;font-weight:700" id="partial-price-text"></div>
+    <div style="color:#5c6bc0;font-size:12px;margin-top:5px">กรอกสิทธิ์ต่อวัน หรือ ยอดคงเหลือ เพื่อดูผลลัพธ์</div>
   </div>
 
   <!-- Result: enough -->
   <div class="result result-enough" id="res-enough">
     <div class="result-center">
       <div class="result-icon">✅</div>
-      <div class="result-title" style="color:#4ade80">ไม่ต้องเติมเงิน!</div>
-      <div class="result-sub" style="color:#86efac">สิทธิ์ที่มีเพียงพอแล้ว</div>
+      <div class="result-title" style="color:#2e7d32">ไม่ต้องเติมเงิน!</div>
+      <div class="result-sub" style="color:#388e3c">สิทธิ์ที่มีเพียงพอแล้ว</div>
     </div>
     <div class="row">
       <span class="row-label">💳 สิทธิ์ที่มีทั้งหมด</span>
@@ -328,11 +342,21 @@
     </div>
     <div class="row">
       <span class="row-label">🛒 ราคาสินค้า</span>
-      <span class="row-value" style="color:#f87171" id="e-price"></span>
+      <span class="row-value" style="color:#c62828" id="e-price"></span>
+    </div>
+
+    <div class="split-label">📊 รายละเอียดการจ่าย</div>
+    <div class="highlight-row blue">
+      <span class="highlight-label" style="color:#1565c0">🏛️ รัฐออกให้</span>
+      <span class="highlight-value" style="color:#1565c0" id="e-gov"></span>
+    </div>
+    <div class="highlight-row blue">
+      <span class="highlight-label" style="color:#5c6bc0">👤 คุณจ่ายเอง</span>
+      <span class="highlight-value" style="color:#5c6bc0" id="e-self"></span>
     </div>
     <div class="highlight-row green">
-      <span class="highlight-label" style="color:#4ade80">💚 เงินทอน / คงเหลือ</span>
-      <span class="highlight-value" style="color:#4ade80" id="e-remain"></span>
+      <span class="highlight-label" style="color:#2e7d32">💚 เงินทอน / คงเหลือ</span>
+      <span class="highlight-value" style="color:#2e7d32" id="e-remain"></span>
     </div>
   </div>
 
@@ -340,8 +364,8 @@
   <div class="result result-topup" id="res-topup">
     <div class="result-center">
       <div class="result-icon">💸</div>
-      <div class="result-title" style="color:#f87171">ต้องเติมเงินเพิ่ม!</div>
-      <div class="result-sub" style="color:#fca5a5">สิทธิ์ไม่เพียงพอ</div>
+      <div class="result-title" style="color:#e65100">ต้องเติมเงินเพิ่ม!</div>
+      <div class="result-sub" style="color:#ef6c00">สิทธิ์ไม่เพียงพอ</div>
     </div>
     <div class="row">
       <span class="row-label">💳 สิทธิ์ที่มีทั้งหมด</span>
@@ -349,25 +373,38 @@
     </div>
     <div class="row">
       <span class="row-label">🛒 ราคาสินค้า</span>
-      <span class="row-value" style="color:#f87171" id="t-price"></span>
+      <span class="row-value" style="color:#c62828" id="t-price"></span>
     </div>
-    <div class="highlight-row red">
-      <span class="highlight-label" style="color:#f87171">🔴 ต้องเติมเพิ่ม</span>
-      <span class="highlight-value" style="color:#ff6b6b" id="t-topup"></span>
+
+    <div class="split-label">📊 รายละเอียดการจ่าย</div>
+    <div class="highlight-row blue">
+      <span class="highlight-label" style="color:#1565c0">🏛️ รัฐออกให้</span>
+      <span class="highlight-value" style="color:#1565c0" id="t-gov"></span>
     </div>
+    <div class="highlight-row blue">
+      <span class="highlight-label" style="color:#5c6bc0">👤 คุณจ่ายเอง (จากสะสม)</span>
+      <span class="highlight-value" style="color:#5c6bc0" id="t-self"></span>
+    </div>
+    <div class="highlight-row orange">
+      <span class="highlight-label" style="color:#e65100">🔴 ยังขาดอีก (ต้องเติม)</span>
+      <span class="highlight-value" style="color:#e65100" id="t-topup"></span>
+    </div>
+    <div id="t-over-msg" style="margin-top:10px;padding:10px 14px;background:rgba(255,152,0,0.1);border-radius:10px;font-size:12px;color:#bf360c;line-height:1.7;display:none"></div>
   </div>
 
   <div class="info-box">
     <strong>💡 วิธีใช้</strong><br>
     • กรอกช่องใดช่องหนึ่งหรือทั้งหมดก็ได้<br>
     • สิทธิ์รวม = สิทธิ์ต่อวัน + ยอดคงเหลือ<br>
+    • รัฐออกให้สูงสุด 200 บาท/วัน ส่วนเกินจ่ายเอง<br>
     • ผลลัพธ์จะอัปเดตอัตโนมัติทันที
   </div>
 </div>
 
 <script>
+  const DAILY_QUOTA = 200; // รัฐออกให้สูงสุด 200 บาท/วัน
   const ids = ['daily','balance','price'];
-  const fmt = n => n.toLocaleString('th-TH');
+  const fmt = n => n.toLocaleString('th-TH', {minimumFractionDigits: n % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2});
 
   ids.forEach(id => {
     const inp = document.getElementById('inp-' + id);
@@ -384,29 +421,40 @@
 
   function showOnly(id) {
     ['partial','enough','topup'].forEach(r => {
-      const el = document.getElementById('res-' + r);
-      if (r === id) { el.classList.add('show'); }
-      else          { el.classList.remove('show'); }
+      document.getElementById('res-' + r).classList.toggle('show', r === id);
     });
   }
 
   function hideAll() {
     ['partial','enough','topup'].forEach(r =>
-      document.getElementById('res-' + r).classList.remove('show')
-    );
+      document.getElementById('res-' + r).classList.remove('show'));
+  }
+
+  function calcGovSelf(daily, balance, price) {
+    // รัฐออกให้ = min(daily, DAILY_QUOTA, price)
+    // จ่ายเอง = ส่วนที่เกิน DAILY_QUOTA + ยอดสะสม balance ที่ใช้
+    const govPart = Math.min(daily !== null ? daily : 0, DAILY_QUOTA, price);
+    const remaining = price - govPart;
+    const selfPart = Math.min(balance !== null ? balance : 0, remaining);
+    const topup = remaining - selfPart;
+    return { govPart, selfPart, topup };
   }
 
   function calculate() {
-    const r = getVal('daily');
-    const b = getVal('balance');
-    const p = getVal('price');
+    const r = getVal('daily');    // สิทธิ์ต่อวัน
+    const b = getVal('balance');  // ยอดคงเหลือ
+    const p = getVal('price');    // ราคาสินค้า
 
     if (!p || p <= 0) { hideAll(); return; }
 
+    let daily = r !== null ? r : 0;
+    let balance = b !== null ? b : 0;
     let total = 0, hasData = false;
-    if (r !== null && b !== null) { total = r + b; hasData = true; }
-    else if (r !== null)          { total = r;     hasData = true; }
-    else if (b !== null)          { total = b;     hasData = true; }
+
+    if (r !== null || b !== null) {
+      total = daily + balance;
+      hasData = true;
+    }
 
     if (!hasData) {
       document.getElementById('partial-price-text').textContent = 'ราคาสินค้า: ' + fmt(p) + ' บาท';
@@ -415,15 +463,37 @@
     }
 
     const diff = total - p;
+    const { govPart, selfPart, topup } = calcGovSelf(r, b, p);
+
     if (diff >= 0) {
+      // พอจ่าย
       document.getElementById('e-total').textContent  = fmt(total) + ' ฿';
       document.getElementById('e-price').textContent  = '-' + fmt(p) + ' ฿';
+      document.getElementById('e-gov').textContent    = fmt(govPart) + ' ฿';
+      document.getElementById('e-self').textContent   = fmt(selfPart) + ' ฿';
       document.getElementById('e-remain').textContent = fmt(diff) + ' ฿';
+
+      // ถ้าใช้เกิน quota
+      if (r !== null && r > DAILY_QUOTA) {
+        document.getElementById('e-self').textContent =
+          fmt(selfPart + (r - DAILY_QUOTA)) + ' ฿';
+      }
       showOnly('enough');
     } else {
+      // ไม่พอ
       document.getElementById('t-total').textContent = fmt(total) + ' ฿';
       document.getElementById('t-price').textContent = '-' + fmt(p) + ' ฿';
+      document.getElementById('t-gov').textContent   = fmt(govPart) + ' ฿';
+      document.getElementById('t-self').textContent  = fmt(selfPart) + ' ฿';
       document.getElementById('t-topup').textContent = fmt(Math.abs(diff)) + ' ฿';
+
+      const msg = document.getElementById('t-over-msg');
+      if (r !== null && r > DAILY_QUOTA) {
+        msg.style.display = 'block';
+        msg.innerHTML = `⚠️ สิทธิ์ต่อวันของคุณ <strong>${fmt(r)} ฿</strong> เกินโควต้ารัฐ (200 ฿)<br>รัฐออกให้ <strong>${fmt(govPart)} ฿</strong> ส่วนที่เกิน <strong>${fmt(r - DAILY_QUOTA)} ฿</strong> ตัดจากยอดสะสมหรือจ่ายเองนะคะ`;
+      } else {
+        msg.style.display = 'none';
+      }
       showOnly('topup');
     }
   }
@@ -433,49 +503,31 @@
     hideAll();
   }
 
-  /* ── PWA Install Logic ── */
+  /* PWA */
   let deferredPrompt = null;
   const banner = document.getElementById('install-banner');
-  const installBtn = document.getElementById('install-btn');
-  const closeBtn = document.getElementById('install-close');
-  const iosHint = document.getElementById('ios-hint');
-
-  // Android / Chrome — catch beforeinstallprompt
   window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    deferredPrompt = e;
+    e.preventDefault(); deferredPrompt = e;
     banner.classList.remove('hidden');
   });
-
-  installBtn.addEventListener('click', async () => {
+  document.getElementById('install-btn').addEventListener('click', async () => {
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    deferredPrompt = null;
+    await deferredPrompt.userChoice;
+    deferredPrompt = null; banner.classList.add('hidden');
+  });
+  document.getElementById('install-close').addEventListener('click', () => {
     banner.classList.add('hidden');
   });
+  window.addEventListener('appinstalled', () => banner.classList.add('hidden'));
 
-  closeBtn.addEventListener('click', () => {
-    banner.classList.add('hidden');
-    sessionStorage.setItem('install-dismissed', '1');
-  });
-
-  window.addEventListener('appinstalled', () => {
-    banner.classList.add('hidden');
-  });
-
-  // iOS Safari — show hint if not already in standalone
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const isStandalone = window.navigator.standalone === true;
-  const dismissed = sessionStorage.getItem('ios-hint-dismissed');
-  if (isIOS && !isStandalone && !dismissed) {
-    iosHint.classList.add('show');
-    // ซ่อนหลัง 10 วินาที
-    setTimeout(() => {
-      iosHint.classList.remove('show');
-      sessionStorage.setItem('ios-hint-dismissed', '1');
-    }, 10000);
+  if (isIOS && !navigator.standalone && !sessionStorage.getItem('ios-dismissed')) {
+    const hint = document.getElementById('ios-hint');
+    hint.classList.add('show');
+    setTimeout(() => { hint.classList.remove('show'); sessionStorage.setItem('ios-dismissed','1'); }, 10000);
   }
 </script>
 </body>
 </html>
+
